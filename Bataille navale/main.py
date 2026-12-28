@@ -112,16 +112,20 @@ def main():
         print("1. Jouer contre l'ordinateur (Hunt and Target)")
         print("2. Jouer contre l'ordinateur (Aléatoire)")
         print("3. Quitter")
-        choice = input("Votre choix : ").strip()
-        if choice == "1":
-            play_vs_computer(strategy="hunt_target")
-        elif choice == "2":
-            play_vs_computer(strategy="random")
-        elif choice == "3":
-            print("Au revoir !")
+        try :
+            choice = input("Votre choix : ").strip()
+            if choice == "1":
+                play_vs_computer(strategy="hunt_target")
+            elif choice == "2":
+                play_vs_computer(strategy="random")
+            elif choice == "3":
+                print("Au revoir !")
+                break
+            else:
+                print("Choix invalide.")
+        except KeyboardInterrupt:
+            print("\nAu revoir !")
             break
-        else:
-            print("Choix invalide.")
 
 
 
