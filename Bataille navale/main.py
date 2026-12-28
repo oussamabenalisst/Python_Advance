@@ -24,6 +24,23 @@ SHIP_SIZES = {
     "Torpilleur": 2,
 }
 
+def control_player_input(computer_board, computer_fleet):
+    position_str = input("Entrez la position à attaquer (ex: A5) : ").strip().upper()
+    player_attacked = parse_position(position_str)
+    result = attack(computer_board, computer_fleet, player_attacked)
+    while player_attacked is None or result in ["already attacked !",None]:
+        position_str = input("Position invalide. Entrez la position à attaquer (ex: A5) : ").strip().upper()
+        player_attacked = parse_position(position_str)
+        result = attack(computer_board, computer_fleet, player_attacked)
+    return result
+
+def control_computer_input(player_board, player_fleet):
+    computer_attacked = compute_random_position()
+    attack_result = attack(player_board, player_fleet, computer_attacked)
+    while attack_result == "already attacked !":
+        computer_attacked = compute_random_position()
+        attack_result = attack(player_board, player_fleet, computer_attacked)
+    return attack_result
 
 def play_vs_computer(strategy="random"):
     player_board = create_board()
@@ -32,20 +49,27 @@ def play_vs_computer(strategy="random"):
     computer_fleet = place_fleet(computer_board)
     display_boards(player_board, computer_board, hide_computer_ships=True)
     while True:
-        position_str = input("Entrez la position à attaquer (ex: A5) : ").strip().upper()
-        player_attacked = parse_position(position_str)
-        result = None
-        while player_attacked is None or result in ["already attacked !",None]:
-            position_str = input("Position invalide. Entrez la position à attaquer (ex: A5) : ").strip().upper()
-            player_attacked = parse_position(position_str)
-            result = attack(computer_board, computer_fleet, player_attacked)
-        print(result)
+        print(control_player_input(computer_board, computer_fleet))
         display_boards(player_board, computer_board, hide_computer_ships=True)
         if strategy == "hunt_target":
             computer_targets = []
+            if computer_targets ==[]:
+                computer_attacked = compute_random_position()
+                attack_result = attack(player_board, player_fleet, computer_attacked)
+                while attack_result == "already attacked !":
+                    computer_attacked = compute_random_position()
+                    attack_result = attack(player_board, player_fleet, computer_attacked)
+                if attack_result == "hit!":
+                    computer_targets = neighbors(computer_attacked)
+            else:
+                computer_attacked = choose_target(computer_targets)
+                attack_result = attack(player_board, player_fleet, computer_attacked)
+                if attack_result == "hit!":
+                    update_targets(computer_targets, computer_attacked)
+                else:
+                    computer_targets.remove(computer_attacked)
         else:
-            computer_attacked = compute_random_position()
-            print(attack(player_board, player_fleet, computer_attacked))
+            print(control_computer_input(player_board, player_fleet))
             display_boards(player_board, computer_board, hide_computer_ships=True)
         if all(not positions for positions in computer_fleet.values()):
             print("Félicitations ! Vous avez gagné !")

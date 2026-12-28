@@ -94,8 +94,16 @@ def attack(board, fleet, position):
 def compute_random_position():
     return random.randint(0, SIZE - 1), random.randint(0, SIZE - 1)
 
-def neighbors(position) : 
-    return
+def neighbors(position) :
+    row, col = position
+    neighbor_positions = []
+    for dr in [-1, 0, 1]:
+        for dc in [-1, 0, 1]:
+            if abs(dr) + abs(dc) == 1:
+                new_row, new_col = row + dr, col + dc
+                if 0 <= new_row < SIZE and 0 <= new_col < SIZE:
+                    neighbor_positions.append((new_row, new_col))
+    return neighbor_positions
 
 def display_boards(player_board, enemy_board , hide_computer_ships=False):
     print("Votre plateau :")
