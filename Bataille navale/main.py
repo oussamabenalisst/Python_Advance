@@ -25,14 +25,17 @@ SHIP_SIZES = {
 }
 
 def control_player_input(computer_board, computer_fleet):
-    position_str = input("Entrez la position à attaquer (ex: A5) : ").strip().upper()
-    player_attacked = parse_position(position_str)
-    result = attack(computer_board, computer_fleet, player_attacked)
-    while player_attacked is None or result in ["already attacked !",None]:
-        position_str = input("Position invalide. Entrez la position à attaquer (ex: A5) : ").strip().upper()
+    while True:
+        position_str = input("Entrez la position à attaquer (ex: A5) : ").strip().upper()
         player_attacked = parse_position(position_str)
+        if player_attacked is None:
+            print("Position invalide. Utilisez un format comme A5.")
+            continue
         result = attack(computer_board, computer_fleet, player_attacked)
-    return result
+        if result in ["already attacked !", None]:
+            print("Position déjà attaquée. Choisissez-en une autre.")
+            continue
+        return result
 
 def control_computer_input(player_board, player_fleet):
     computer_attacked = compute_random_position()

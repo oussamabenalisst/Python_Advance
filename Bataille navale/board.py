@@ -76,6 +76,8 @@ def parse_position(position_str):
     return (number, LETTERS.index(letter))
 
 def attack(board, fleet, position):
+    if position is None:
+        return "Position invalide !"
     row, col = position
     if board[row][col] in [HIT, MISS]:
         return "already attacked !"
