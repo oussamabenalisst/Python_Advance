@@ -9,6 +9,7 @@ from board import (
     place_fleet,
     attack,
     neighbors,
+    display_boards
 )
 from ai import choose_target, update_targets
 
@@ -29,6 +30,7 @@ def play_vs_computer(strategy="random"):
     player_attacked = set()
     computer_attacked = set()
     computer_targets = []
+
     return
 
 
