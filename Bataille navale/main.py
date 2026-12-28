@@ -25,8 +25,8 @@ SHIP_SIZES = {
 def play_vs_computer(strategy="random"):
     player_board = create_board()
     computer_board = create_board()
-    place_fleet(player_board)
-    place_fleet(computer_board)
+    player_fleet = place_fleet(player_board)
+    computer_fleet = place_fleet(computer_board)
     player_attacked = set()
     computer_attacked = set()
     computer_targets = []
