@@ -27,6 +27,7 @@ def play_vs_computer(strategy="random"):
     computer_board = create_board()
     player_fleet = place_fleet(player_board)
     computer_fleet = place_fleet(computer_board)
+    display_boards(player_board, computer_board,player_fleet,computer_fleet, hide_computer_ships=True)
     player_attacked = set()
     computer_attacked = set()
     computer_targets = []

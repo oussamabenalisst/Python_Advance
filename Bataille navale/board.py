@@ -51,7 +51,7 @@ def place_fleet(board):
         while True:
             position = random.randint(0, SIZE - 1), random.randint(0, SIZE - 1)
             direction = random.choice(["H", "V"])
-            if ship == "Porte-avions":
+            if validate_position(board, position, direction, size):
                 for i in range(size):
                     if direction == "H":
                         fleet[ship].append((position[0], position[1] + i))
@@ -59,17 +59,6 @@ def place_fleet(board):
                         fleet[ship].append((position[0] + i, position[1]))
                     board[fleet[ship][-1][0]][fleet[ship][-1][1]] = SHIP
                 break
-            else:
-                if validate_position(board, position, direction, size):
-                    for i in range(size):
-                        if direction == "H":
-                            fleet[ship].append((position[0], position[1] + i))
-                        else:
-                            fleet[ship].append((position[0] + i, position[1]))
-                        board[fleet[ship][-1][0]][fleet[ship][-1][1]] = SHIP
-                    break
-                else:
-                    continue
     return fleet
 
 
@@ -79,5 +68,29 @@ def attack(board, fleet, position):
 def neighbors(position) : 
     return
 
-def display_boards(player_board, enemy_board):
+def display_boards(player_board, enemy_board , player_fleet, computer_fleet, hide_computer_ships=False):
+    print("Votre plateau :")
+    print("  " + " ".join(LETTERS))
+    for i in range(SIZE):
+        print(f"{i + 1:2} " + " ".join(player_board[i]))
+    for ship, positions in player_fleet.items():
+        print(f"{ship} : {positions}")
+    if hide_computer_ships:
+        print("\nPlateau de l'ennemi :")
+        print("  " + " ".join(LETTERS))
+        for i in range(SIZE):
+            row_display = []
+            for cell in enemy_board[i]:
+                if cell == SHIP:
+                    row_display.append(WATER)
+                else:
+                    row_display.append(cell)
+            print(f"{i + 1:2} " + " ".join(row_display))
+    else:
+        print("\nPlateau de l'ennemi :")
+        print("  " + " ".join(LETTERS))
+        for i in range(SIZE):
+            print(f"{i + 1:2} " + " ".join(enemy_board[i]))
+        for ship, positions in computer_fleet.items():
+            print(f"{ship} : {positions}")
     return
