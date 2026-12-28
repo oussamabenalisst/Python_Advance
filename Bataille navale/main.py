@@ -51,19 +51,15 @@ def play_vs_computer(strategy="random"):
     computer_board = create_board()
     player_fleet = place_fleet(player_board)
     computer_fleet = place_fleet(computer_board)
+    computer_targets = []
     display_boards(player_board, computer_board, hide_computer_ships=True)
     while True:
         print(control_player_input(computer_board, computer_fleet))
         time.sleep(1)
         os.system("cls")
         if strategy == "hunt_target":
-            computer_targets = []
             if computer_targets ==[]:
-                computer_attacked = compute_random_position()
-                attack_result = attack(player_board, player_fleet, computer_attacked)
-                while attack_result == "already attacked !":
-                    computer_attacked = compute_random_position()
-                    attack_result = attack(player_board, player_fleet, computer_attacked)
+                attack_result = control_computer_input(player_board, player_fleet)
                 if attack_result == "hit!":
                     computer_targets = neighbors(computer_attacked)
             else:
