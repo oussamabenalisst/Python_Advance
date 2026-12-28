@@ -86,8 +86,7 @@ def play_vs_computer(strategy="random"):
 
 
 def main():
-    while True:
-        print('''
+    print('''\033[38;5;38m
 ╔════════════════════════════════════════════════════════════════╗
 ║                                                                ║
 ║   ██████╗  █████╗ ████████╗ █████╗ ██╗██╗     ██╗     ███████╗ ║
@@ -105,10 +104,15 @@ def main():
 ║          ╚═╝  ╚═══╝╚═╝  ╚═╝  ╚═══╝  ╚═╝  ╚═╝╚══════╝╚══════╝   ║
 ║                                                                ║
 ╚════════════════════════════════════════════════════════════════╝
-    Les programmeurs : 
-    - Oussama Bneali (https://oussamabenali.vercel.app/)
-    - Hamed Salah
+~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~  \033[38;5;209m ⚓  CREDITS  ⚓ \033[0m \033[38;5;38m   ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~
+        Oussama Bneali (\033[1;34m https://oussamabenali.vercel.app/\033[0m \033[38;5;38m)
+        Hamed Salah
+~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~
+\033[0m
 ''')
+    while True:
+        time.sleep(3)
+        os.system("cls")
         print("1. Jouer contre l'ordinateur (Hunt and Target)")
         print("2. Jouer contre l'ordinateur (Aléatoire)")
         print("3. Quitter")
