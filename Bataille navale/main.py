@@ -21,7 +21,14 @@ SHIP_SIZES = {
 }
 
 
-def play_vs_computer(strategy="hunt_target"):
+def play_vs_computer(strategy="random"):
+    player_board = create_board()
+    computer_board = create_board()
+    place_fleet(player_board)
+    place_fleet(computer_board)
+    player_attacked = set()
+    computer_attacked = set()
+    computer_targets = []
     return
 
 
@@ -32,7 +39,6 @@ def main():
         print("2. Jouer contre l'ordinateur (Aléatoire)")
         print("3. Quitter")
         choice = input("Votre choix : ").strip()
-
         if choice == "1":
             play_vs_computer(strategy="hunt_target")
         elif choice == "2":
