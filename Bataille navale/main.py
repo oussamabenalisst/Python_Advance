@@ -106,7 +106,6 @@ def play_vs_computer(strategy="random"):
             print("L'ordinateur a gagné !\n")
             time.sleep(5)
             return
-        os.system("cls")
 
 
 def main():
