@@ -44,7 +44,7 @@ def control_computer_input(player_board, player_fleet):
     while attack_result == "already attacked !":
         computer_attacked = compute_random_position()
         attack_result = attack(player_board, player_fleet, computer_attacked)
-    return attack_result
+    return attack_result , computer_attacked
 
 def play_vs_computer(strategy="random"):
     player_board = create_board()
@@ -59,7 +59,7 @@ def play_vs_computer(strategy="random"):
         os.system("cls")
         if strategy == "hunt_target":
             if computer_targets ==[]:
-                attack_result = control_computer_input(player_board, player_fleet)
+                attack_result , computer_attacked = control_computer_input(player_board, player_fleet)
                 if attack_result == "hit!":
                     computer_targets = neighbors(computer_attacked)
             else:
@@ -70,7 +70,7 @@ def play_vs_computer(strategy="random"):
                 else:
                     computer_targets.remove(computer_attacked)
         else:
-            print(control_computer_input(player_board, player_fleet))
+            control_computer_input(player_board, player_fleet)
             display_boards(player_board, computer_board, hide_computer_ships=True)
         if all(not positions for positions in computer_fleet.values()):
             print("Félicitations ! Vous avez gagné !")
