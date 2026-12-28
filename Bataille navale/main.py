@@ -1,4 +1,5 @@
 import random
+import os
 
 
 SIZE = 10            
@@ -9,17 +10,16 @@ MISS = "O"
 LETTERS = "ABCDEFGHIJ"
 
 SHIP_SIZES = {
-    "Porte-avions": 5,
-    "Croiseur": 4,
-    "Destroyer 1": 3,
-    "Destroyer 2": 3,
-    "Torpilleur": 2,
+    "Porte-avions": [],
+    "Croiseur": [],
+    "Destroyer 1": [],
+    "Destroyer 2": [],
+    "Torpilleur": [],
 }
 
 
 def create_board():
     return [[WATER] * SIZE for _ in range(SIZE)]
-
 
 
 
