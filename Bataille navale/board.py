@@ -21,3 +21,16 @@ FLEET_SIZES = {
 
 def create_board():
     return [[WATER] * SIZE for _ in range(SIZE)]
+
+
+def place_fleet(board):
+    return
+
+def attack(board, fleet, position):
+    return
+
+def neighbors(position) : 
+    return
+
+def display_boards(player_board, enemy_board):
+    return
