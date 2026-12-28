@@ -1,37 +1,48 @@
-SIZE = 10            
-WATER = "~"             
-SHIP = "B"               
-HIT = "X"             
-MISS = "O"
-LETTERS = "ABCDEFGHIJ"
+from board import (
+    SIZE,
+    WATER,
+    SHIP,
+    HIT,
+    MISS,
+    LETTERS,
+    create_board,
+    place_fleet,
+    attack,
+    neighbors,
+)
+from ai import choose_target, update_targets
 
 SHIP_SIZES = {
-    "Porte-avions": [],
-    "Croiseur": [],
-    "Destroyer 1": [],
-    "Destroyer 2": [],
-    "Torpilleur": [],
+    "Porte-avions": 5,
+    "Croiseur": 4,
+    "Contre-torpilleur": 3,
+    "Sous-marin": 3,
+    "Torpilleur": 2,
 }
 
 
-def create_board():
-    return [[WATER] * SIZE for _ in range(SIZE)]
-
+def play_vs_computer(strategy="hunt_target"):
+    return
 
 
 def main():
     while True:
         print("\n===== BATAILLE NAVALE =====")
-        print("1. Jouer contre l'ordinateur")
-        print("2. Quitter")
+        print("1. Jouer contre l'ordinateur (Hunt and Target)")
+        print("2. Jouer contre l'ordinateur (Aléatoire)")
+        print("3. Quitter")
         choice = input("Votre choix : ").strip()
+
         if choice == "1":
-            print("Fonctionnalité de jeu contre l'ordinateur non encore implémentée.")
+            play_vs_computer(strategy="hunt_target")
         elif choice == "2":
+            play_vs_computer(strategy="random")
+        elif choice == "3":
             print("Au revoir !")
             break
         else:
             print("Choix invalide.")
 
 
-main()
+if __name__ == "__main__":
+    main()
