@@ -73,10 +73,14 @@ def play_vs_computer(strategy="random"):
             control_computer_input(player_board, player_fleet)
             display_boards(player_board, computer_board, hide_computer_ships=True)
         if all(not positions for positions in computer_fleet.values()):
-            print("Félicitations ! Vous avez gagné !")
+            display_boards(player_board, computer_board, hide_computer_ships=False)
+            print("Félicitations ! Vous avez gagné !\n")
+            time.sleep(2)
             return
         if all(not positions for positions in player_fleet.values()):
-            print("L'ordinateur a gagné !")
+            display_boards(player_board, computer_board, hide_computer_ships=False)
+            print("L'ordinateur a gagné !\n")
+            time.sleep(5)
             return
 
 
