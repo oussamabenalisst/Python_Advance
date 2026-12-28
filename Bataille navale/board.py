@@ -76,7 +76,18 @@ def parse_position(position_str):
     return (number, LETTERS.index(letter))
 
 def attack(board, fleet, position):
-    return
+    row, col = position
+    if board[row][col] == SHIP:
+        board[row][col] = HIT
+        for ship, positions in fleet.items():
+            if position in positions:
+                positions.remove(position)
+                if not positions:
+                    return(f"sunk {ship} !")
+                return "hit !"
+    elif board[row][col] == WATER:
+        board[row][col] = MISS
+    return "miss !"
 
 def neighbors(position) : 
     return
