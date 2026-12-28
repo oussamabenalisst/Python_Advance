@@ -61,6 +61,19 @@ def place_fleet(board):
                 break
     return fleet
 
+def parse_position(position_str):
+    if len(position_str) < 2 or len(position_str) > 3:
+        return None
+    letter = position_str[0].upper()
+    if letter not in LETTERS:
+        return None
+    try:
+        number = int(position_str[1:]) - 1
+    except ValueError:
+        return None
+    if number < 0 or number >= SIZE:
+        return None
+    return (number, LETTERS.index(letter))
 
 def attack(board, fleet, position):
     return
