@@ -1,4 +1,5 @@
-
+import os
+import time
 from board import (
     SIZE,
     WATER,
@@ -53,7 +54,8 @@ def play_vs_computer(strategy="random"):
     display_boards(player_board, computer_board, hide_computer_ships=True)
     while True:
         print(control_player_input(computer_board, computer_fleet))
-        display_boards(player_board, computer_board, hide_computer_ships=True)
+        time.sleep(1)
+        os.system("cls")
         if strategy == "hunt_target":
             computer_targets = []
             if computer_targets ==[]:
@@ -100,5 +102,5 @@ def main():
             print("Choix invalide.")
 
 
-if __name__ == "__main__":
-    main()
+
+main()
