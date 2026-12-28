@@ -5,10 +5,10 @@ COLS = 10
 LETTERS = "ABCDEFGHIJ"
 
 
-WATER = "~"
-SHIP = "B"
-HIT = "X"
-MISS = "O"
+WATER = "🧊"
+SHIP = "🚢"
+HIT = "💥"
+MISS = "🌊"
 
 
 FLEET_SIZES = {
@@ -107,25 +107,32 @@ def neighbors(position) :
                     neighbor_positions.append((new_row, new_col))
     return neighbor_positions
 
-def display_boards(player_board, enemy_board , hide_computer_ships=False):
-    print("Votre plateau :")
-    print("  " + " ".join(LETTERS))
+def display_boards(player_board, enemy_board, hide_computer_ships=False):
+    prefix = f"{SIZE:2}| "
+    pad = " " * len(prefix)
+    width = SIZE * 2 - 1
+
+    header = pad + "  ".join(LETTERS)
+    sep = pad + "--" * width
+
+    print("\n===== VOTRE PLATEAU =====")
+    print(header)
+    print(sep)
     for i in range(SIZE):
-        print(f"{i + 1:2} " + " ".join(player_board[i]))
-    if hide_computer_ships:
-        print("\nPlateau de l'ennemi :")
-        print("  " + " ".join(LETTERS))
-        for i in range(SIZE):
-            row_display = []
-            for cell in enemy_board[i]:
-                if cell == SHIP:
-                    row_display.append(WATER)
-                else:
-                    row_display.append(cell)
-            print(f"{i + 1:2} " + " ".join(row_display))
-    else:
-        print("\nPlateau de l'ennemi :")
-        print("  " + " ".join(LETTERS))
-        for i in range(SIZE):
-            print(f"{i + 1:2} " + " ".join(enemy_board[i]))
-    return
+        print(f"{i + 1:2}| " + " ".join(player_board[i]))
+    print(sep)
+    print(header)
+
+    print("\n===== PLATEAU DE L'ENNEMI =====")
+    print(header)
+    print(sep)
+    for i in range(SIZE):
+        row_display = []
+        for cell in enemy_board[i]:
+            if cell == SHIP and hide_computer_ships:
+                row_display.append(WATER)
+            else:
+                row_display.append(cell)
+        print(f"{i + 1:2}| " + " ".join(row_display))
+    print(sep)
+    print(header)
