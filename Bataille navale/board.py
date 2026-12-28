@@ -77,6 +77,8 @@ def parse_position(position_str):
 
 def attack(board, fleet, position):
     row, col = position
+    if board[row][col] in [HIT, MISS]:
+        return "already attacked !"
     if board[row][col] == SHIP:
         board[row][col] = HIT
         for ship, positions in fleet.items():
@@ -89,16 +91,17 @@ def attack(board, fleet, position):
         board[row][col] = MISS
     return "miss !"
 
+def compute_random_position():
+    return random.randint(0, SIZE - 1), random.randint(0, SIZE - 1)
+
 def neighbors(position) : 
     return
 
-def display_boards(player_board, enemy_board , player_fleet, computer_fleet, hide_computer_ships=False):
+def display_boards(player_board, enemy_board , hide_computer_ships=False):
     print("Votre plateau :")
     print("  " + " ".join(LETTERS))
     for i in range(SIZE):
         print(f"{i + 1:2} " + " ".join(player_board[i]))
-    for ship, positions in player_fleet.items():
-        print(f"{ship} : {positions}")
     if hide_computer_ships:
         print("\nPlateau de l'ennemi :")
         print("  " + " ".join(LETTERS))
@@ -115,6 +118,4 @@ def display_boards(player_board, enemy_board , player_fleet, computer_fleet, hid
         print("  " + " ".join(LETTERS))
         for i in range(SIZE):
             print(f"{i + 1:2} " + " ".join(enemy_board[i]))
-        for ship, positions in computer_fleet.items():
-            print(f"{ship} : {positions}")
     return

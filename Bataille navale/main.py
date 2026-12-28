@@ -1,3 +1,4 @@
+
 from board import (
     SIZE,
     WATER,
@@ -9,7 +10,9 @@ from board import (
     place_fleet,
     attack,
     neighbors,
-    display_boards
+    display_boards,
+    parse_position,
+    compute_random_position
 )
 from ai import choose_target, update_targets
 
@@ -27,12 +30,29 @@ def play_vs_computer(strategy="random"):
     computer_board = create_board()
     player_fleet = place_fleet(player_board)
     computer_fleet = place_fleet(computer_board)
-    display_boards(player_board, computer_board,player_fleet,computer_fleet, hide_computer_ships=True)
-    player_attacked = set()
-    computer_attacked = set()
-    computer_targets = []
-
-    return
+    display_boards(player_board, computer_board, hide_computer_ships=True)
+    while True:
+        position_str = input("Entrez la position à attaquer (ex: A5) : ").strip().upper()
+        player_attacked = parse_position(position_str)
+        result = None
+        while player_attacked is None or result in ["already attacked !",None]:
+            position_str = input("Position invalide. Entrez la position à attaquer (ex: A5) : ").strip().upper()
+            player_attacked = parse_position(position_str)
+            result = attack(computer_board, computer_fleet, player_attacked)
+        print(result)
+        display_boards(player_board, computer_board, hide_computer_ships=True)
+        if strategy == "hunt_target":
+            computer_targets = []
+        else:
+            computer_attacked = compute_random_position()
+            print(attack(player_board, player_fleet, computer_attacked))
+            display_boards(player_board, computer_board, hide_computer_ships=True)
+        if all(not positions for positions in computer_fleet.values()):
+            print("Félicitations ! Vous avez gagné !")
+            return
+        if all(not positions for positions in player_fleet.values()):
+            print("L'ordinateur a gagné !")
+            return
 
 
 def main():
