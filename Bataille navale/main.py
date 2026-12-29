@@ -15,7 +15,7 @@ from board import (
     parse_position,
     compute_random_position
 )
-from ai import choose_target, update_targets
+from ai import choose_target, update_targets ,random_target
 
 SHIP_SIZES = {
     "Porte-avions": 5,
@@ -62,12 +62,11 @@ def control_player_input(computer_board, computer_fleet):
             continue
         return result
 
-def control_computer_input(player_board, player_fleet):
-    computer_attacked = compute_random_position()
+def control_computer_input(player_board, player_fleet, computer_attacks):
+    computer_attacked = random_target(computer_attacks)
+    if computer_attacked is None:
+        return None, None
     attack_result = attack(player_board, player_fleet, computer_attacked)
-    while attack_result == "already attacked !":
-        computer_attacked = compute_random_position()
-        attack_result = attack(player_board, player_fleet, computer_attacked)
     return attack_result , computer_attacked
 
 def play_vs_computer(strategy="random"):
@@ -76,6 +75,7 @@ def play_vs_computer(strategy="random"):
     player_fleet = place_fleet(player_board)
     computer_fleet = place_fleet(computer_board)
     computer_targets = []
+    computer_attacks = []
     display_boards(player_board, computer_board, hide_computer_ships=True)
     while True:
         print(control_player_input(computer_board, computer_fleet))
@@ -83,18 +83,19 @@ def play_vs_computer(strategy="random"):
         os.system("cls")
         if strategy == "hunt_target":
             if computer_targets ==[]:
-                attack_result , computer_attacked = control_computer_input(player_board, player_fleet)
-                if attack_result == "hit!":
+                attack_result , computer_attacked = control_computer_input(player_board, player_fleet, computer_attacks)
+                if attack_result == "hit !":
                     computer_targets = neighbors(computer_attacked)
             else:
                 computer_attacked = choose_target(computer_targets)
                 attack_result = attack(player_board, player_fleet, computer_attacked)
-                if attack_result == "hit!":
+                if attack_result == "hit !":
                     update_targets(computer_targets, computer_attacked)
                 else:
                     computer_targets.remove(computer_attacked)
+            computer_attacks.append(computer_attacked)
         else:
-            control_computer_input(player_board, player_fleet)
+            attack_result , computer_attacked = control_computer_input(player_board, player_fleet, computer_attacks)
             display_boards(player_board, computer_board, hide_computer_ships=True)
         if all(not positions for positions in computer_fleet.values()):
             display_boards(player_board, computer_board, hide_computer_ships=False)

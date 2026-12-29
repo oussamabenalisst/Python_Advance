@@ -93,9 +93,6 @@ def attack(board, fleet, position):
         board[row][col] = MISS
     return "miss !"
 
-def compute_random_position():
-    return random.randint(0, SIZE - 1), random.randint(0, SIZE - 1)
-
 def neighbors(position) :
     row, col = position
     neighbor_positions = []
