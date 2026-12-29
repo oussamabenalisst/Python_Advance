@@ -87,10 +87,10 @@ def play_vs_computer(strategy="random"):
                 if attack_result == "hit !":
                     computer_targets = neighbors(computer_attacked)
             else:
-                computer_attacked = choose_target(computer_targets)
+                computer_attacked = choose_target(computer_attacks, computer_targets)
                 attack_result = attack(player_board, player_fleet, computer_attacked)
                 if attack_result == "hit !":
-                    update_targets(computer_targets, computer_attacked)
+                    update_targets(attack_result, computer_attacked, computer_attacks, computer_targets)
                 else:
                     computer_targets.remove(computer_attacked)
             computer_attacks.append(computer_attacked)
