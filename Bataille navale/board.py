@@ -23,6 +23,9 @@ FLEET_SIZES = {
 def create_board():
     return [[WATER] * SIZE for _ in range(SIZE)]
 
+def create_board_score():
+    return [[0] * SIZE for _ in range(SIZE)]
+
 def validate_position(board, position, direction, size):
     row, col = position
     if direction == "H":
