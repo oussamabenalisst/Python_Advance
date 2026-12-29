@@ -1,5 +1,5 @@
 import random
-from board import MISS,HIT,SIZE , FLEET_SIZES,validate_position,create_board_score
+from board import SIZE
 import numpy as np
 
 
