@@ -10,13 +10,6 @@ from board import (
 )
 from ai import choose_target, update_targets ,random_target
 
-SHIP_SIZES = {
-    "Porte-avions": 5,
-    "Croiseur": 4,
-    "Contre-torpilleur": 3,
-    "Sous-marin": 3,
-    "Torpilleur": 2,
-}
 def Titel():
         print('''\033[38;5;38m
 ╔════════════════════════════════════════════════════════════════╗
@@ -135,9 +128,7 @@ def main():
         except KeyboardInterrupt:
             os.system("cls")
             Titel()
-            print("\nAu revoir !")
             break
-
 
 
 main()
