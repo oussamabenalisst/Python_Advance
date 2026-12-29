@@ -1,8 +1,6 @@
-from email.mime import text
 import os
 import time
 
-from pyparsing import col
 from board import (
     create_board,
     place_fleet,
@@ -12,6 +10,8 @@ from board import (
     parse_position,
 )
 from ai import choose_target, update_targets ,random_target
+
+from benchmark import placement_score_target , best_score
 
 def Titel():
         print('''\033[38;5;38m
@@ -94,7 +94,14 @@ def play_vs_computer(strategy="random"):
                 computer_attacks.append(computer_attacked)
             display_boards(player_board, computer_board, hide_computer_ships=True)
         elif strategy == "Heuristique":
-            return
+            board_score = placement_score_target(player_fleet, player_board)
+            computer_attacked = best_score(board_score)
+            computer_result = attack(player_board, player_fleet, computer_attacked)
+            while computer_result in ["already attacked !", None]:
+                board_score = placement_score_target(player_fleet, player_board)
+                computer_attacked = best_score(board_score)
+                computer_result = attack(player_board, player_fleet, computer_attacked)
+            display_boards(player_board, computer_board, hide_computer_ships=True)
         else:
             attack_result , computer_attacked = control_computer_input(player_board, player_fleet, computer_attacks)
             display_boards(player_board, computer_board, hide_computer_ships=True)
