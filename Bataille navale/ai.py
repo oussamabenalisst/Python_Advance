@@ -19,4 +19,14 @@ def choose_target(attacked, targets):
     return random.choice(candidates)
 
 def update_targets(result, position, attacked, targets):
+    if result == "hit !" and position is not None:
+        r, c = position
+        neighbors = [
+            (r - 1, c), (r + 1, c),
+            (r, c - 1), (r, c + 1)
+        ]
+        for neighbor in neighbors:
+            nr, nc = neighbor
+            if 0 <= nr < SIZE and 0 <= nc < SIZE and neighbor not in attacked and neighbor not in targets:
+                targets.append(neighbor)
     return
