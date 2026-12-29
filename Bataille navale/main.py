@@ -1,5 +1,8 @@
+from email.mime import text
 import os
 import time
+
+from pyparsing import col
 from board import (
     create_board,
     place_fleet,
@@ -56,6 +59,7 @@ def control_computer_input(player_board, player_fleet, computer_attacks):
         attack_result = attack(player_board, player_fleet, computer_attacked)
     return attack_result , computer_attacked
 
+
 def play_vs_computer(strategy="random"):
     player_board = create_board()
     computer_board = create_board()
@@ -89,13 +93,15 @@ def play_vs_computer(strategy="random"):
                             computer_targets.remove(computer_attacked)
                 computer_attacks.append(computer_attacked)
             display_boards(player_board, computer_board, hide_computer_ships=True)
+        elif strategy == "Heuristique":
+            return
         else:
             attack_result , computer_attacked = control_computer_input(player_board, player_fleet, computer_attacks)
             display_boards(player_board, computer_board, hide_computer_ships=True)
         if all(not positions for positions in computer_fleet.values()):
             display_boards(player_board, computer_board, hide_computer_ships=False)
             print("Félicitations ! Vous avez gagné !\n")
-            time.sleep(2)
+            time.sleep(5)
             return
         if all(not positions for positions in player_fleet.values()):
             display_boards(player_board, computer_board, hide_computer_ships=False)
@@ -111,7 +117,8 @@ def main():
         os.system("cls")
         print("1. Jouer contre l'ordinateur (Hunt and Target)")
         print("2. Jouer contre l'ordinateur (Aléatoire)")
-        print("3. Quitter")
+        print("3. Jouer contre l'ordinateur (Heuristique)")
+        print("4. Quitter")
         try :
             choice = input("Votre choix : ").strip()
             if choice == "1":
@@ -119,6 +126,8 @@ def main():
             elif choice == "2":
                 play_vs_computer(strategy="random")
             elif choice == "3":
+                play_vs_computer(strategy="Heuristique")
+            elif choice == "4":
                 os.system("cls")
                 Titel()
                 print("Au revoir !")
