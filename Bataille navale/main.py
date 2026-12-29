@@ -1,12 +1,6 @@
 import os
 import time
 from board import (
-    SIZE,
-    WATER,
-    SHIP,
-    HIT,
-    MISS,
-    LETTERS,
     create_board,
     place_fleet,
     attack,
