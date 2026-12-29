@@ -13,7 +13,6 @@ from board import (
     neighbors,
     display_boards,
     parse_position,
-    compute_random_position
 )
 from ai import choose_target, update_targets ,random_target
 
@@ -64,9 +63,10 @@ def control_player_input(computer_board, computer_fleet):
 
 def control_computer_input(player_board, player_fleet, computer_attacks):
     computer_attacked = random_target(computer_attacks)
-    if computer_attacked is None:
-        return None, None
     attack_result = attack(player_board, player_fleet, computer_attacked)
+    while attack_result in ["already attacked !", None]:
+        computer_attacked = random_target(computer_attacks)
+        attack_result = attack(player_board, player_fleet, computer_attacked)
     return attack_result , computer_attacked
 
 def play_vs_computer(strategy="random"):
@@ -82,18 +82,26 @@ def play_vs_computer(strategy="random"):
         time.sleep(1)
         os.system("cls")
         if strategy == "hunt_target":
-            if computer_targets ==[]:
-                attack_result , computer_attacked = control_computer_input(player_board, player_fleet, computer_attacks)
+            if not computer_targets:
+                attack_result, computer_attacked = control_computer_input(player_board, player_fleet, computer_attacks)
                 if attack_result == "hit !":
                     computer_targets = neighbors(computer_attacked)
             else:
                 computer_attacked = choose_target(computer_attacks, computer_targets)
-                attack_result = attack(player_board, player_fleet, computer_attacked)
-                if attack_result == "hit !":
-                    update_targets(attack_result, computer_attacked, computer_attacks, computer_targets)
+                if computer_attacked is None:
+                    computer_targets = []
+                    attack_result, computer_attacked = control_computer_input(player_board, player_fleet, computer_attacks)
+                    if attack_result == "hit !":
+                        computer_targets = neighbors(computer_attacked)
                 else:
-                    computer_targets.remove(computer_attacked)
-            computer_attacks.append(computer_attacked)
+                    attack_result = attack(player_board, player_fleet, computer_attacked)
+                    if attack_result == "hit !":
+                        update_targets(attack_result, computer_attacked, computer_attacks, computer_targets)
+                    else:
+                        if computer_attacked in computer_targets:
+                            computer_targets.remove(computer_attacked)
+                computer_attacks.append(computer_attacked)
+            display_boards(player_board, computer_board, hide_computer_ships=True)
         else:
             attack_result , computer_attacked = control_computer_input(player_board, player_fleet, computer_attacks)
             display_boards(player_board, computer_board, hide_computer_ships=True)

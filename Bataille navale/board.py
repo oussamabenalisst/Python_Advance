@@ -5,10 +5,10 @@ COLS = 10
 LETTERS = "ABCDEFGHIJ"
 
 
-WATER = "🧊"
+WATER = "🌊"
 SHIP = "🚢"
 HIT = "💥"
-MISS = "🌊"
+MISS = "⚔️ "
 
 
 FLEET_SIZES = {
