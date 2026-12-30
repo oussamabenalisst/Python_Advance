@@ -1,6 +1,5 @@
 import random
 from board import SIZE
-import numpy as np
 
 
 def random_target(attacked):
