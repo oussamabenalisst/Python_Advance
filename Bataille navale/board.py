@@ -108,12 +108,10 @@ def neighbors(position) :
     return neighbor_positions
 
 def display_boards(player_board, enemy_board, hide_computer_ships=False):
-    prefix = f"{SIZE:2}| "
-    pad = " " * len(prefix)
-    width = SIZE * 2 - 1
-
+    header_pad = f"{SIZE:2}| "
+    pad = " " * len(header_pad)
     header = pad + "  ".join(LETTERS)
-    sep = pad + "--" * width
+    sep = pad + "--" * len(" ".join(LETTERS))
 
     print("\n===== VOTRE PLATEAU =====")
     print(header)
