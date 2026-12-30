@@ -8,7 +8,7 @@ LETTERS = "ABCDEFGHIJ"
 WATER = "🌊"
 SHIP = "🚢"
 HIT = "💥"
-MISS = "⚔️ "
+MISS = "⚔️"
 
 
 FLEET_SIZES = {
