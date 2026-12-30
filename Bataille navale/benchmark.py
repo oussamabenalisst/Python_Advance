@@ -3,31 +3,31 @@ from board import HIT,MISS,SIZE,FLEET_SIZES,create_board_score
 import numpy as np
 
 
-def placement_score_target(fleet , board):
-    board_score=create_board_score()
+def placement_score_target(fleet, board):
+    board_score = create_board_score()
     for ship, size in FLEET_SIZES.items():
         if fleet[ship]:
             for i in range(SIZE):
-                j=0
+                j = 0
                 while j < SIZE:
                     if j + size <= SIZE and all(
-                        board[i][j + k] not in [MISS , HIT] for k in range(size)):
+                        board[i][j + k] not in [MISS, HIT] for k in range(size)):
                         for k in range(size):
-                            board_score[i][j+k]+=1
-                        j+=size
+                            board_score[i][j + k] += 1
+                        j += 1
                     else:
-                        j+=1
+                        j += 1
             for j in range(SIZE):
-                i=0
+                i = 0
                 while i < SIZE:
                     if i + size <= SIZE and all(
-                        board[i + k][j] not in [MISS , HIT] for k in range(size)):
+                        board[i + k][j] not in [MISS, HIT] for k in range(size)):
                         for k in range(size):
-                            board_score[i+k][j]+=1
-                        i+=size
+                            board_score[i + k][j] += 1
+                        i += 1
                     else:
-                        i+=1
-    return  board_score
+                        i += 1
+    return board_score
 
 
 
