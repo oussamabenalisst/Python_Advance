@@ -53,11 +53,10 @@ def control_player_input(computer_board, computer_fleet):
 
 def control_computer_input(player_board, player_fleet, computer_attacks):
     computer_attacked = random_target(computer_attacks)
+    if computer_attacked is None:
+        return None, None
     attack_result = attack(player_board, player_fleet, computer_attacked)
-    while attack_result in ["already attacked !", None]:
-        computer_attacked = random_target(computer_attacks)
-        attack_result = attack(player_board, player_fleet, computer_attacked)
-    return attack_result , computer_attacked
+    return attack_result, computer_attacked
 
 
 def play_vs_computer(strategy="random"):
@@ -70,28 +69,40 @@ def play_vs_computer(strategy="random"):
     display_boards(player_board, computer_board, hide_computer_ships=True)
     while True:
         print(control_player_input(computer_board, computer_fleet))
+        if all(not positions for positions in computer_fleet.values()):
+            os.system("cls")
+            display_boards(player_board, computer_board, hide_computer_ships=False)
+            print("Félicitations ! Vous avez gagné !\n")
+            time.sleep(5)
+            return
         time.sleep(1)
         os.system("cls")
         if strategy == "hunt_target":
             if not computer_targets:
                 attack_result, computer_attacked = control_computer_input(player_board, player_fleet, computer_attacks)
-                if attack_result == "hit !":
-                    computer_targets = neighbors(computer_attacked)
+                if computer_attacked is not None:
+                    computer_attacks.append(computer_attacked)
+                    if attack_result == "hit !":
+                        computer_targets = neighbors(computer_attacked)
             else:
                 computer_attacked = choose_target(computer_attacks, computer_targets)
                 if computer_attacked is None:
                     computer_targets = []
                     attack_result, computer_attacked = control_computer_input(player_board, player_fleet, computer_attacks)
-                    if attack_result == "hit !":
-                        computer_targets = neighbors(computer_attacked)
+                    if computer_attacked is not None:
+                        computer_attacks.append(computer_attacked)
+                        if attack_result == "hit !":
+                            computer_targets = neighbors(computer_attacked)
                 else:
                     attack_result = attack(player_board, player_fleet, computer_attacked)
                     if attack_result == "hit !":
                         update_targets(attack_result, computer_attacked, computer_attacks, computer_targets)
+                    elif attack_result and attack_result.startswith("sunk"):
+                        pass
                     else:
                         if computer_attacked in computer_targets:
                             computer_targets.remove(computer_attacked)
-                computer_attacks.append(computer_attacked)
+                    computer_attacks.append(computer_attacked)
             display_boards(player_board, computer_board, hide_computer_ships=True)
         elif strategy == "Heuristique":
             board_score = placement_score_target(player_fleet, player_board)
@@ -112,18 +123,18 @@ def play_vs_computer(strategy="random"):
                     break
                 computer_result = attack(player_board, player_fleet, computer_attacked)
                 safety += 1
-
             if computer_result not in ["already attacked !", "Position invalide !", None]:
                 computer_attacks.append(computer_attacked)
-
             display_boards(player_board, computer_board, hide_computer_ships=True)
         else:
-            attack_result , computer_attacked = control_computer_input(player_board, player_fleet, computer_attacks)
+            attack_result, computer_attacked = control_computer_input(player_board, player_fleet, computer_attacks)
+            if computer_attacked is not None:
+                computer_attacks.append(computer_attacked)
             display_boards(player_board, computer_board, hide_computer_ships=True)
-        if all(not positions for positions in computer_fleet.values()):
+        if all(not positions for positions in player_fleet.values()):
             os.system("cls")
             display_boards(player_board, computer_board, hide_computer_ships=False)
-            print("Félicitations ! Vous avez gagné !\n")
+            print("L'ordinateur a gagné !\n")
             time.sleep(5)
             return
         if all(not positions for positions in player_fleet.values()):
