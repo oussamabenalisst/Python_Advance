@@ -96,21 +96,38 @@ def play_vs_computer(strategy="random"):
         elif strategy == "Heuristique":
             board_score = placement_score_target(player_fleet, player_board)
             computer_attacked = best_score(board_score)
+            if computer_attacked is None or computer_attacked in computer_attacks:
+                computer_attacked = random_target(computer_attacks)
+            if computer_attacked is None:
+                display_boards(player_board, computer_board, hide_computer_ships=True)
+                continue
             computer_result = attack(player_board, player_fleet, computer_attacked)
-            while computer_result in ["already attacked !", None]:
+            safety = 0
+            while computer_result in ["already attacked !", "Position invalide !", None] and safety < 200:
                 board_score = placement_score_target(player_fleet, player_board)
                 computer_attacked = best_score(board_score)
+                if computer_attacked is None or computer_attacked in computer_attacks:
+                    computer_attacked = random_target(computer_attacks)
+                if computer_attacked is None:
+                    break
                 computer_result = attack(player_board, player_fleet, computer_attacked)
+                safety += 1
+
+            if computer_result not in ["already attacked !", "Position invalide !", None]:
+                computer_attacks.append(computer_attacked)
+
             display_boards(player_board, computer_board, hide_computer_ships=True)
         else:
             attack_result , computer_attacked = control_computer_input(player_board, player_fleet, computer_attacks)
             display_boards(player_board, computer_board, hide_computer_ships=True)
         if all(not positions for positions in computer_fleet.values()):
+            os.system("cls")
             display_boards(player_board, computer_board, hide_computer_ships=False)
             print("Félicitations ! Vous avez gagné !\n")
             time.sleep(5)
             return
         if all(not positions for positions in player_fleet.values()):
+            os.system("cls")
             display_boards(player_board, computer_board, hide_computer_ships=False)
             print("L'ordinateur a gagné !\n")
             time.sleep(5)
